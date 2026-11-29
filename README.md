@@ -105,13 +105,22 @@ WHOOP + Apple Health + Hevy + DUPR fused through a single typed `DailyState` for
 
 ## 🧪 agent-eval-kit
 
-**[LLM regression-detection harness](https://github.com/robsavage619/agent-eval-kit)** · MIT · Published on PyPI
+**[Evals for the coding agent a team runs](https://github.com/robsavage619/agent-eval-kit)** · MIT · installed from source, not on PyPI
 
 ```sh
-uv add agent-eval-kit
+pip install "agent-eval-kit @ git+https://github.com/robsavage619/agent-eval-kit"
 ```
 
-Three judge types · exact match · numeric tolerance · LLM-as-judge (~$0.001/case) · regression diffing across prompt versions · per-run latency + cost tracking · JUnit XML for CI · Markdown for PR comments
+Runs a real agent CLI in a fresh copy of a test repo with the team's contract and skills laid over it, grades what the session did, and says how far to trust the result.
+
+| | |
+|---|---|
+| **Runs** | Claude Code headless, one clean workspace per trial, a trial budget stated before anything spends |
+| **Grades** | Tests pass · files changed or left alone · skills loaded · forbidden commands · turn and cost caps. "Could not tell" is an error, never a pass |
+| **Compares** | The same cases with and without one skill or rule: paired permutation test, per-tag breakdown, cost per passing trial |
+| **Statistics** | 95% intervals · pass^k reliability over repeated trials · exact McNemar regression gate · LLM judge scored against human labels |
+| **Checked** | One real Claude Code run (12 trials) and 88 offline tests. The with/without example uses a simulated agent. Codex, Cursor and Copilot presets are written from vendor docs and not yet run for real |
+| **Stack** | Python 3.12 · pydantic as the only runtime dependency · CLI and GitHub Action |
 
 ---
 
