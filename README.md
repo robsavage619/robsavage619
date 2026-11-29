@@ -17,9 +17,9 @@ San Diego native, based near Portland, OR. Personal projects here are independen
 
 ## agent-eval-kit
 
-**[Evals that check their own checks](https://github.com/robsavage619/agent-eval-kit)** · MIT
+**[Evals for the coding agent a team runs](https://github.com/robsavage619/agent-eval-kit)** · MIT
 
-A small Python harness for LLM agents that reports how far to trust its own numbers. It puts confidence intervals on pass rates, finds flaky cases, tests whether a drop is bigger than chance (and how small a change the eval could even catch), scores the LLM judge against human labels, and checks an agent's tool calls. Runs in CI as a GitHub Action.
+A Python kit that runs a real agent CLI in a fresh copy of a test repo, with the team's contract and skills laid over it, and grades what the session did: tests, changed files, skills loaded, commands run, cost. It compares a setup with and without one skill on the same cases and says whether the difference is bigger than chance. It also puts confidence intervals on pass rates, finds flaky cases, and scores an LLM judge against human labels. So far only Claude Code has been run for real, once; the with-and-without example in the README uses a simulated agent, and the README says which claims are checked. Runs in CI as a GitHub Action.
 
 ## xFriars
 
